@@ -1,5 +1,4 @@
-
-name: Backend Docker Build
+name: Backend Docker Build and Push
 
 on:
   push:
@@ -10,6 +9,10 @@ on:
       - '.github/workflows/backend-build.yml'
   workflow_dispatch:
 
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,13 +21,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::292828418566:role/GitHubActionsECRRole
+          aws-region: us-east-1
 
-      - name: Build backend Docker image
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push Docker image
         uses: docker/build-push-action@v6
         with:
           context: ./backend
           file: ./backend/Dockerfile
-          push: false
-          tags: aws-devops-backend:latest
+          push: true
+          tags: 292828418566.dkr.ecr.us-east-1.amazonaws.com/aws-devops-backend:latest
