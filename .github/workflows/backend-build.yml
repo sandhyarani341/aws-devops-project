@@ -31,7 +31,7 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::292828418566:role/GitHubActionsECRRole
+          role-to-assume: arn:aws:iam::079910999118:role/devops-task
           aws-region: us-east-1
 
       - name: Login to Amazon ECR
