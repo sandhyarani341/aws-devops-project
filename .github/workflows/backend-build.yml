@@ -33,9 +33,8 @@ jobs:
         uses: aws-actions/amazon-ecr-login@v2
 
       - name: Build and push Docker image
-        uses: docker/build-push-action@v6
-        with:
-          context: ./backend
-          file: ./backend/Dockerfile
-          push: true
-          tags: 292828418566.dkr.ecr.us-east-1.amazonaws.com/aws-devops-backend:latest
+        run: |
+          aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 115283375833.dkr.ecr.us-east-1.amazonaws.com
+          docker build -f backend/Dockerfile -t devops-task .
+          docker tag devops-task:latest 115283375833.dkr.ecr.us-east-1.amazonaws.com/devops-task:latest
+          docker push 115283375833.dkr.ecr.us-east-1.amazonaws.com/devops-task:latest
